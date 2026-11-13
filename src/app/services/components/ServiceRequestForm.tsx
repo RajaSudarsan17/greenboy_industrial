@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import { useModal } from '@/hooks/useModal';
 import Icon from '@/components/ui/AppIcon';
 import { formService } from '@/lib/services/formService';
 
@@ -9,10 +10,7 @@ interface ServiceRequestFormProps {
   onClose: () => void;
 }
 
-export default function ServiceRequestForm({
-  serviceType,
-  onClose,
-}: ServiceRequestFormProps) {
+export default function ServiceRequestForm({ serviceType, onClose }: ServiceRequestFormProps) {
   const [formData, setFormData] = useState({
     companyName: '',
     contactPerson: '',
@@ -27,6 +25,8 @@ export default function ServiceRequestForm({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
+  const panel = useRef<HTMLDivElement>(null);
+  useModal(panel, onClose);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -47,9 +47,7 @@ export default function ServiceRequestForm({
   };
 
   const handleChange = (
-    e: React.ChangeEvent<
-      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
-    >
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
   ) => {
     setFormData({
       ...formData,
@@ -59,13 +57,22 @@ export default function ServiceRequestForm({
 
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-      <div className="bg-card rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+      <div
+        ref={panel}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="service-request-title"
+        tabIndex={-1}
+        className="bg-card rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto outline-none"
+      >
         <div className="sticky top-0 bg-secondary px-6 py-4 flex items-center justify-between">
-          <h3 className="text-lg font-headline text-white">
+          <h3 id="service-request-title" className="text-lg font-headline text-white">
             Service Request Form
           </h3>
           <button
+            type="button"
             onClick={onClose}
+            aria-label="Close service request form"
             className="text-white hover:text-gray-300 transition-colors"
           >
             <Icon name="XMarkIcon" size={24} />
@@ -75,19 +82,12 @@ export default function ServiceRequestForm({
         {submitSuccess ? (
           <div className="p-8 text-center">
             <div className="w-16 h-16 bg-success/10 rounded-full flex items-center justify-center mx-auto mb-4">
-              <Icon
-                name="CheckCircleIcon"
-                size={32}
-                className="text-success"
-                variant="solid"
-              />
+              <Icon name="CheckCircleIcon" size={32} className="text-success" variant="solid" />
             </div>
             <h4 className="text-xl font-headline text-secondary mb-2">
               Request Submitted Successfully
             </h4>
-            <p className="text-sm text-text-secondary">
-              Our team will contact you within 24 hours
-            </p>
+            <p className="text-sm text-text-secondary">Our team will contact you within 24 hours</p>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="p-6 space-y-4">
@@ -164,15 +164,9 @@ export default function ServiceRequestForm({
                 required
                 className="w-full px-4 py-2 border border-input rounded-md focus:outline-none focus:ring-2 focus:ring-ring text-sm"
               >
-                <option value="Manufacturing Services">
-                  Manufacturing Services
-                </option>
-                <option value="Testing & Certification">
-                  Testing & Certification
-                </option>
-                <option value="Retrofitting Solutions">
-                  Retrofitting Solutions
-                </option>
+                <option value="Manufacturing Services">Manufacturing Services</option>
+                <option value="Testing & Certification">Testing & Certification</option>
+                <option value="Hybrid Systems">Hybrid Systems</option>
                 <option value="Custom Engineering">Custom Engineering</option>
               </select>
             </div>

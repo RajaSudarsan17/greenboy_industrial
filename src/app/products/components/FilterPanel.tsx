@@ -20,9 +20,9 @@ const FilterPanel = ({
   onPowerRangeChange,
   onClearFilters,
 }: FilterPanelProps) => {
-  const categories = ['All Products', 'Engines', 'Gensets', 'RECD', 'Custom Solutions'];
-  const emissionNorms = ['All Norms', 'BS-VI', 'CPCB-IV+', 'Euro-V', 'Tier-4'];
-  const powerRanges = ['All Ranges', '0-50 kW', '51-100 kW', '101-250 kW', '250+ kW'];
+  const categories = ['All Products', 'Engines', 'Gensets', 'Custom Solutions'];
+  const emissionNorms = ['All Norms', 'CPCB-IV+', 'BS-VI', 'Euro-V', 'Tier-4'];
+  const powerRanges = ['All Ranges', '0-300 kW', '301-600 kW', '601-1000 kW', '1000+ kW'];
 
   const hasActiveFilters =
     selectedCategory !== 'All Products' ||
@@ -30,7 +30,7 @@ const FilterPanel = ({
     selectedPowerRange !== 'All Ranges';
 
   return (
-    <div className="bg-card rounded-lg shadow-md p-6 border border-border">
+    <div className="bg-card rounded-lg shadow-md p-4 sm:p-6 border border-border">
       <div className="flex items-center justify-between mb-6">
         <h2 className="text-lg font-headline text-text-primary flex items-center gap-2">
           <Icon name="FunnelIcon" size={20} className="text-primary" />
@@ -51,7 +51,7 @@ const FilterPanel = ({
           <label className="block text-sm font-body font-body-semibold text-text-primary mb-3">
             Product Category
           </label>
-          <div className="space-y-2">
+          <div className="grid grid-cols-2 gap-1 lg:block lg:space-y-2">
             {categories.map((category) => (
               <label
                 key={category}
@@ -75,7 +75,7 @@ const FilterPanel = ({
           <label className="block text-sm font-body font-body-semibold text-text-primary mb-3">
             Emission Compliance
           </label>
-          <div className="space-y-2">
+          <div className="grid grid-cols-2 gap-1 lg:block lg:space-y-2">
             {emissionNorms.map((norm) => (
               <label
                 key={norm}
@@ -97,9 +97,9 @@ const FilterPanel = ({
 
         <div className="pt-6 border-t border-border">
           <label className="block text-sm font-body font-body-semibold text-text-primary mb-3">
-            Power Output Range
+            Engine Power Range
           </label>
-          <div className="space-y-2">
+          <div className="grid grid-cols-2 gap-1 lg:block lg:space-y-2">
             {powerRanges.map((range) => (
               <label
                 key={range}

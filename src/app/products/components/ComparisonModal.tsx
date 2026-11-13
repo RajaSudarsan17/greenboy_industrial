@@ -1,6 +1,7 @@
 'use client';
 
-import React from 'react';
+import React, { useRef } from 'react';
+import { useModal } from '@/hooks/useModal';
 import Icon from '@/components/ui/AppIcon';
 import AppImage from '@/components/ui/AppImage';
 
@@ -27,6 +28,8 @@ interface ComparisonModalProps {
 }
 
 const ComparisonModal = ({ products, onClose, onRemove }: ComparisonModalProps) => {
+  const panel = useRef<HTMLDivElement>(null);
+  useModal(panel, onClose, products.length > 0);
   if (products.length === 0) return null;
 
   const allSpecLabels = Array.from(
@@ -34,10 +37,17 @@ const ComparisonModal = ({ products, onClose, onRemove }: ComparisonModalProps) 
   );
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50">
-      <div className="bg-card rounded-lg shadow-2xl w-full max-w-6xl max-h-[90vh] overflow-hidden flex flex-col">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+      <div
+        ref={panel}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="product-compare-title"
+        tabIndex={-1}
+        className="bg-background border border-ink/10 rounded-lg shadow-2xl w-full max-w-6xl max-h-[90vh] overflow-hidden flex flex-col outline-none"
+      >
         <div className="flex items-center justify-between p-6 border-b border-border">
-          <h2 className="text-2xl font-headline text-text-primary">
+          <h2 id="product-compare-title" className="text-2xl font-headline text-text-primary">
             Product Comparison ({products.length})
           </h2>
           <button
@@ -78,7 +88,7 @@ const ComparisonModal = ({ products, onClose, onRemove }: ComparisonModalProps) 
 
                   <div className="space-y-3">
                     <div className="flex items-center justify-between text-sm pb-3 border-b border-border">
-                      <span className="font-body text-text-secondary">Power Output:</span>
+                      <span className="font-body text-text-secondary">Engine Power:</span>
                       <span className="font-mono text-text-primary font-body-semibold">
                         {product.power}
                       </span>

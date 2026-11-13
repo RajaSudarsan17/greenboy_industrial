@@ -1,26 +1,30 @@
 import type { Metadata } from 'next';
-import '@/styles/cinematic.css';
-import { cineFontVars } from '@/components/cinematic/fonts';
-import CustomCursor from '@/components/cinematic/CustomCursor';
-import CineNav from '@/components/cinematic/CineNav';
-import CineFooter from '@/components/cinematic/CineFooter';
+import CineShell from '@/components/cinematic/CineShell';
+import JsonLd, { breadcrumb } from '@/components/seo/JsonLd';
 import ContactCine from './cine/ContactCine';
+import ServicesSection from '../services/ServicesSection';
+import CompanyOverview from '../about/components/CompanyOverview';
+import FaqSection from '../faq/FaqSection';
 
 export const metadata: Metadata = {
-  title: 'Contact - Green Boy India',
+  alternates: { canonical: '/contact' },
+  title: 'Contact Green Boy | Engines & Gensets, Chennai, India',
   description:
-    'Reach Green Boy India sales, compliance, operations, engineering, support and export teams. Plant at SIPCOT Industrial Park, Sriperumbudur, Chennai.',
+    'Request a quotation for a diesel engine, genset or hybrid power system, or talk to us about OEM supply, service and export. Chennai, India.',
 };
 
 export default function ContactPage() {
   return (
-    <div className={`cine ${cineFontVars}`}>
-      <CustomCursor />
-      <CineNav />
-      <main className="font-barlow">
+    <CineShell>
+      <JsonLd data={breadcrumb([{ name: 'Contact & company', path: '/contact' }])} />
+      <div data-no-reveal>
         <ContactCine />
-      </main>
-      <CineFooter />
-    </div>
+      </div>
+      <ServicesSection />
+      <div id="about" className="scroll-mt-24">
+        <CompanyOverview />
+      </div>
+      <FaqSection />
+    </CineShell>
   );
 }

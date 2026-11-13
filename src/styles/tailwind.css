@@ -1,74 +1,44 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    /* Background Colors */
-    --color-background: #FFFFFF; /* white */
-    --color-foreground: #2C3E50; /* dark-charcoal */
-    --color-surface: #F8F9FA; /* gray-50 */
-    
-    /* Card Colors */
-    --color-card: #FFFFFF; /* white */
-    --color-card-foreground: #2C3E50; /* dark-charcoal */
-    
-    /* Popover Colors */
-    --color-popover: #FFFFFF; /* white */
-    --color-popover-foreground: #2C3E50; /* dark-charcoal */
-    
-    /* Primary Brand Colors */
-    --color-primary: #6BAE4B;
-    --color-primary-foreground: #FFFFFF;
-    
-    /* Secondary Colors */
-    --color-secondary: #2C3E50; /* dark-charcoal */
-    --color-secondary-foreground: #FFFFFF; /* white */
-    
-    /* Accent Colors */
-    --color-accent: #34495E; /* slate-700 */
-    --color-accent-foreground: #FFFFFF; /* white */
-    
-    /* Muted Colors */
-    --color-muted: #F8F9FA; /* gray-50 */
-    --color-muted-foreground: #7F8C8D; /* gray-500 */
-    
-    /* Destructive/Error Colors */
-    --color-destructive: #DC3545; /* red-600 */
-    --color-destructive-foreground: #FFFFFF; /* white */
-    --color-error: #DC3545; /* red-600 */
-    --color-error-foreground: #FFFFFF; /* white */
-    
-    /* Success Colors */
-    --color-success: #28A745; /* green-600 */
-    --color-success-foreground: #FFFFFF; /* white */
-    
-    /* Warning Colors */
-    --color-warning: #FFC107; /* yellow-500 */
-    --color-warning-foreground: #2C3E50; /* dark-charcoal */
-    
-    /* Border and Input Colors */
-    --color-border: #E9ECEF; /* gray-200 */
-    --color-input: #E9ECEF; /* gray-200 */
-    --color-ring: #6BAE4B; /* green-600 */
-    
-    /* Additional Semantic Colors */
-    --color-trust: #3498DB; /* blue-500 */
-    --color-trust-foreground: #FFFFFF; /* white */
-    --color-urgent: #E74C3C; /* red-500 */
-    --color-urgent-foreground: #FFFFFF; /* white */
-    --color-action: #27AE60; /* green-700 */
-    --color-action-foreground: #FFFFFF; /* white */
-    
-    /* Typography Colors */
-    --color-text-primary: #2C3E50; /* dark-charcoal */
-    --color-text-secondary: #6C757D; /* gray-600 */
-    
-    /* Spacing and Layout */
+    --color-background: #ffffff;
+    --color-foreground: #384e2e;
+    --color-surface: #f9faf8;
+    --color-card: #ffffff;
+    --color-card-foreground: #384e2e;
+    --color-popover: #ffffff;
+    --color-popover-foreground: #384e2e;
+    --color-primary: #6ed536;
+    --color-primary-foreground: #ffffff;
+
+    --color-secondary: #384e2e;
+    --color-secondary-foreground: #ffffff;
+    --color-accent: #425b37;
+    --color-accent-foreground: #ffffff;
+    --color-muted: #f9faf8;
+    --color-muted-foreground: #7f8c8d;
+    --color-destructive: #dc3545;
+    --color-destructive-foreground: #ffffff;
+    --color-error: #dc3545;
+    --color-error-foreground: #ffffff;
+    --color-success: #28a745;
+    --color-success-foreground: #ffffff;
+    --color-warning: #ffc107;
+    --color-warning-foreground: #384e2e;
+    --color-border: #ebefe9;
+    --color-input: #ebefe9;
+    --color-ring: #6ed536;
+    --color-trust: #79d13e;
+    --color-trust-foreground: #ffffff;
+    --color-urgent: #e74c3c;
+    --color-urgent-foreground: #ffffff;
+    --color-action: #34b81d;
+    --color-action-foreground: #ffffff;
+    --color-text-primary: #384e2e;
+    --color-text-secondary: #6c757d;
     --radius: 0.375rem;
   }
 }
@@ -79,9 +49,16 @@
   }
   body {
     @apply bg-background text-foreground font-body;
-    font-feature-settings: "rlig" 1, "calt" 1;
+    font-feature-settings:
+      'rlig' 1,
+      'calt' 1;
   }
-  h1, h2, h3, h4, h5, h6 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     @apply font-headline;
   }
 }
@@ -90,4 +67,22 @@
   .text-balance {
     text-wrap: balance;
   }
+}
+html.mx-guarded body {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+html.mx-guarded :is(input, textarea, select, [contenteditable]) {
+  -webkit-user-select: text;
+  user-select: text;
+}
+html.mx-guarded img {
+  -webkit-user-drag: none;
+}
+html.mx-shield [data-viewer3d] canvas,
+html.mx-shield [data-mx-shield] canvas,
+html.mx-shield iframe[src^="/sim/"] {
+  filter: blur(28px) brightness(0.9);
+  transition: filter 0.12s linear;
 }

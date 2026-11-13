@@ -1,0 +1,26 @@
+# Green Boy India
+
+> Green Boy India Private Limited is an Indian manufacturer of industrial diesel engines, diesel generator sets and custom hybrid power systems, based at SIPCOT Industrial Park, Sriperumbudur, Chennai.
+
+Key facts:
+- Website: https://www.greenboy.co.in
+- Contact: support@greenboy.co.in, or the inquiry form at https://www.greenboy.co.in/contact
+- Location: SIPCOT Industrial Park, Phase II, Sriperumbudur, Chennai, Tamil Nadu, India
+- Norms: CPCB IV+ and BS-VI, with ICAT and ARAI approvals and ISO 9001 quality management
+
+## Products
+
+- [GB-DG750 Diesel Engine](https://www.greenboy.co.in/products/diesel-engine-750-kw): 750 kW, 12.5 L six-cylinder common-rail engine
+- [GB-DG1000 Heavy Duty Engine](https://www.greenboy.co.in/products/diesel-engine-1000-kw): 1000 kW, 18 L V8 electronically controlled engine
+- [GB-GS500 Genset](https://www.greenboy.co.in/products/genset-500-kva): 500 kVA canopy generator set with digital auto-start control
+- [GB-GS1250 Prime Genset](https://www.greenboy.co.in/products/genset-1250-kva-prime): 1250 kVA prime set with PLC control and IoT monitoring
+- [Custom Hybrid System](https://www.greenboy.co.in/products/custom-hybrid-power-system): diesel, solar and battery power system
+
+## Pages
+
+- [Products](https://www.greenboy.co.in/products)
+- [3D Explorer](https://www.greenboy.co.in/3d-explorer)
+- [Fitment Studio](https://www.greenboy.co.in/genset-fit)
+- [Teardown](https://www.greenboy.co.in/teardown)
+- [Factory World](https://www.greenboy.co.in/factory-world)
+- [Contact](https://www.greenboy.co.in/contact)

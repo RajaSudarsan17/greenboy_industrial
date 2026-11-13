@@ -1,34 +1,31 @@
 import type { Metadata } from 'next';
-import '@/styles/cinematic.css';
-import { cineFontVars } from '@/components/cinematic/fonts';
-import Splash from '@/components/cinematic/Splash';
-import CustomCursor from '@/components/cinematic/CustomCursor';
-import CineNav from '@/components/cinematic/CineNav';
-import CineFooter from '@/components/cinematic/CineFooter';
-import ProductSphere from '@/components/cinematic/ProductSphere';
-import CineHero from './cine/CineHero';
+import CineShell from '@/components/cinematic/CineShell';
+import ScrollStatement from '@/components/cinematic/ScrollStatement';
+import GbHero from './cine/GbHero';
 import ProductLines from './cine/ProductLines';
+import PlantStrip from './cine/PlantStrip';
 import ComplianceCTA from './cine/ComplianceCTA';
+import ApplicationMatcher from '@/components/acts/ApplicationMatcher';
 
 export const metadata: Metadata = {
-  title: 'Green Boy India — Certified Power, Engineered to Endure',
+  alternates: { canonical: '/' },
+  title: 'Green Boy India | CPCB IV+ Diesel Engines & Gensets, Chennai',
   description:
-    'CPCB IV+ diesel engines, generator sets and retrofit emission control devices. Government-approved, OEM-trusted manufacturing from Sriperumbudur, Tamil Nadu.',
+    'Green Boy India builds CPCB IV+ diesel engines and generator sets, with hybrid power systems and live monitoring. Built near Chennai.',
 };
 
 export default function Homepage() {
   return (
-    <div className={`cine ${cineFontVars}`}>
-      <Splash />
-      <CustomCursor />
-      <CineNav />
-      <main>
-        <CineHero />
-        <ProductSphere />
-        <ProductLines />
-        <ComplianceCTA />
-      </main>
-      <CineFooter />
-    </div>
+    <CineShell reveal={false}>
+      <GbHero />
+      <ProductLines />
+      <ScrollStatement
+        eyebrow="▪ Engineering standard"
+        text="Every engine and genset we build is sized to its duty cycle, proven on our dynamometer and traceable to the day it ships."
+      />
+      <PlantStrip />
+      <ComplianceCTA />
+      <ApplicationMatcher />
+    </CineShell>
   );
 }
