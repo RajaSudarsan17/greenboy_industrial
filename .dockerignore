@@ -1,0 +1,16 @@
+node_modules
+.next
+.next-b
+.git
+.vercel
+.claude
+.sandbox-video-studio
+.studio-renders
+.env*
+graphify-out
+*.md
+*.log
+tests
+tools
+design
+*.tsbuildinfo
