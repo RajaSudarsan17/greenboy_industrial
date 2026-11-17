@@ -9,6 +9,7 @@ const PROBE =
 const HOST = /^[a-z0-9.-]+(:\d{1,5})?$/i;
 const CANONICAL_HOST = 'www.greenboy.co.in';
 
+const SHOWCASE_HOST = 'site.greenboy.co.in';
 const OWNER_COOKIE = 'gb_owner';
 
 async function ownerToken(key: string) {
@@ -53,7 +54,9 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(`https://${CANONICAL_HOST}${pathname}${search}`, 308);
   }
 
-  if (maintenanceOn()) {
+  const showcase = host === SHOWCASE_HOST;
+
+  if (maintenanceOn() && !showcase) {
     const key = process.env.OWNER_ACCESS_KEY || '';
     const token = key ? await ownerToken(key) : '';
     if (pathname === '/owner-access') {
@@ -87,13 +90,13 @@ export async function middleware(request: NextRequest) {
   }
 
   const res = NextResponse.next();
-  if (host?.endsWith('.onrender.com') || host?.endsWith('.vercel.app'))
+  if (showcase || host?.endsWith('.run.app'))
     res.headers.set('X-Robots-Tag', 'noindex');
   return res;
 }
 
 export const config = {
   matcher: [
-    '/((?!_next/|_vercel/|assets/|media/|docs/|models/|favicon.ico|icon.png|apple-icon.png|robots.txt|sitemap.xml).*)',
+    '/((?!_next/|assets/|media/|docs/|models/|favicon.ico|icon.png|apple-icon.png|robots.txt|sitemap.xml).*)',
   ],
 };
