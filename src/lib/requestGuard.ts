@@ -2,10 +2,7 @@ import 'server-only';
 import type { NextRequest } from 'next/server';
 
 export function trustedIp(req: NextRequest): string {
-  if (process.env.VERCEL) {
-    return (req.headers.get('x-vercel-forwarded-for') || req.headers.get('x-real-ip') || 'unknown').split(',')[0].trim();
-  }
-  if (process.env.RENDER || process.env.K_SERVICE) {
+  if (process.env.K_SERVICE) {
     const hops = (req.headers.get('x-forwarded-for') || '').split(',').map((s) => s.trim()).filter(Boolean);
     return hops[hops.length - 1] || 'unknown';
   }

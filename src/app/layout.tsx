@@ -2,7 +2,6 @@ import React from 'react';
 import type { Metadata, Viewport } from 'next';
 import '../styles/index.css';
 import { themeBootScript } from '@/lib/theme';
-import { SpeedInsights } from '@vercel/speed-insights/next';
 import ContentGuard from '@/components/common/ContentGuard';
 
 const SITE = 'https://www.greenboy.co.in';
@@ -161,7 +160,6 @@ export default function RootLayout({
       </head>
       <body>
         {children}
-        {process.env.VERCEL && <SpeedInsights />}
         <ContentGuard />
       </body>
     </html>

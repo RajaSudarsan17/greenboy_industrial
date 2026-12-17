@@ -22,7 +22,6 @@ const SECTIONS: LegalSection[] = [
     items: [
       'Information you send us: when you use a contact, request-for-quote, call-back, service, consultation, document-request or newsletter form we receive what you enter, such as name, organisation, email, phone number, location and your message.',
       'Technical information: our hosting provider records standard server logs (IP address, browser type, pages requested, date and time) to run and protect the site, and we limit repeated form submissions from the same source to prevent abuse.',
-      'Anonymous performance data: the site measures page speed and web-vitals through Vercel Speed Insights. This does not use cookies and is not used to identify you.',
       'Messages you send by email or WhatsApp, which are handled by those services under their own terms.',
     ],
     after: [
@@ -60,8 +59,8 @@ const SECTIONS: LegalSection[] = [
       'We share personal information only with service providers who help us run the website and handle enquiries, and only as needed for that purpose:',
     ],
     items: [
-      'our database and form-handling provider (Supabase), which stores form submissions;',
-      'our hosting and delivery provider (Vercel), which serves the site and processes server logs and anonymous performance data;',
+      'our database provider (Google Cloud), which stores form submissions;',
+      'our hosting and delivery provider (Google Cloud), which serves the site and processes server logs;',
       'our email delivery provider, which sends enquiry notifications and documents you request;',
       'Google, only when you choose to load a map.',
     ],

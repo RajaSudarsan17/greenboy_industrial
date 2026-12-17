@@ -119,7 +119,7 @@ const SECTIONS: LegalSection[] = [
   {
     title: 'Third parties and your IP address',
     paragraphs: [
-      'The website loads no analytics or advertising pixels and no external fonts or scripts of its own. Fonts and code come from our own domain. There are two exceptions. Our host, Vercel, handles your IP address in its server logs to deliver the site, and its Speed Insights measures page speed anonymously without cookies. And Google Maps contacts Google only if you allow it, as explained below. Links to other sites, such as regulators and partners, leave this website and follow their own policies.',
+      'The website loads no analytics or advertising pixels and no external fonts or scripts of its own. Fonts and code come from our own domain. There are two exceptions. Our host, Google Cloud, handles your IP address in its server logs to deliver the site. And Google Maps contacts Google only if you allow it, as explained below. Links to other sites, such as regulators and partners, leave this website and follow their own policies.',
     ],
   },
   {
